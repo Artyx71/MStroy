@@ -1,5 +1,23 @@
-# Vue 3 + TypeScript + Vite
+# Tree Table · Vue 3 + TypeScript
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Древовидная таблица на AG Grid. Входные данные — восемь записей со ссылками на родителей. Числовые и строковые идентификаторы встречаются в одной ветке.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Как проверить
+
+```sh
+npm install
+npm run dev
+```
+
+Раскройте «Айтем 1», затем «Айтем 2» и «Айтем 4». На четвёртом уровне должны появиться «Айтем 7» и «Айтем 8». Сверните «Айтем 4» и проверьте, что соседние строки остались на месте.
+
+## От записей к дереву
+
+- [TreeStore](src/store/TreeStore.ts) строит два индекса. Один находит запись по ID, другой возвращает детей по ID родителя.
+- [TreeTable](src/components/TreeTable.vue) разворачивает цепочку родителей и приводит ключи к строкам для `getDataPath`. Путь до седьмой строки проходит через `1 → 91064cee → 4 → 7`.
+
+В таблице используется AG Grid Enterprise. При переносе на другие данные учитывайте, что `1` и `"1"` после преобразования дают одинаковый ключ.
+
+## Проверки
+
+`npm test` запускает Vitest. `npm run build` проверяет типы через vue-tsc и собирает приложение в Vite.
